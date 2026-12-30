@@ -74,7 +74,7 @@ jobs:
               echo "$PROTECTED_HIT" | while read -r cf; do echo "  PROTECTED: $cf"; done
               git merge --abort || true
 
-              MSG=$'⚠️ Auto-Async 上游合并存在关键冲突，已终止同步\n仓库: ${{ github.repository }}\n分支: main\n冲突关键文件:\n'"$PROTECTED_HIT"$'\nmain 未做任何改动，需手动处理:\ngit fetch upstream && git merge upstream/main'
+              MSG=$'⚠️ openwrt-passwall 上游合并存在关键冲突，已终止同步\n仓库: ${{ github.repository }}\n分支: main\n冲突关键文件:\n'"$PROTECTED_HIT"$'\nmain 未做任何改动，需手动处理:\ngit fetch upstream && git merge upstream/main'
               curl -s -X POST "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" \
                 --data-urlencode "chat_id=${{ secrets.TG_CHAT_ID }}" \
                 --data-urlencode "text=${MSG}" > /dev/null 2>&1 || true
@@ -128,15 +128,15 @@ jobs:
 
           CONFLICT_FILE="$RUNNER_TEMP/wxpusher-conflicts.txt"
           if [ -s "$CONFLICT_FILE" ]; then
-            SUMMARY="⚠️ Auto-Async 合并冲突"
+            SUMMARY="⚠️ openwrt-passwall 合并冲突"
             EXTRA=$(printf '\n%s\n\n%s' '**冲突文件**' "$(sed 's/^/- /' "$CONFLICT_FILE")")
           else
-            SUMMARY="⚠️ Auto-Async 同步失败"
+            SUMMARY="⚠️ openwrt-passwall 同步失败"
             EXTRA=""
           fi
 
           MSG=$(printf '%s\n' \
-            '## ⚠️ Auto-Async 同步失败' \
+            '## ⚠️ openwrt-passwall 同步失败' \
             '' \
             "- 仓库：${GITHUB_REPOSITORY}" \
             "- 分支：main" \
